@@ -1,0 +1,50 @@
+kk<?xml version="1.0" encoding="UTF-8"?>
+<configuration scan="true">
+
+    <property name="LOG_PATH" value="/var/log/salary"/>
+    <property name="LOG_FILE" value="${LOG_PATH}/salary-app.json"/>
+
+    <!-- Console Appender -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <charset>UTF-8</charset>
+            <pattern>
+                {"timestamp":"%d{yyyy-MM-dd HH:mm:ss.SSS}",
+                 "level":"%p",
+                 "emoji":"%replace(%level){'DEBUG','🧠 DEBUG'}{'INFO','ℹ️ INFO'}{'WARN','⚠️ WARN'}{'ERROR','❌ ERROR'}{'CRITICAL','🔥 CRITICAL'}",
+                 "thread":"%t",
+                 "logger":"%logger{36}",
+                 "message":"%msg",
+                 "exception":"%ex"}
+            </pattern>
+        </encoder>
+    </appender>
+
+    <!-- File Appender -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_FILE}</file>
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <charset>UTF-8</charset>
+            <pattern>
+                {"timestamp":"%d{yyyy-MM-dd HH:mm:ss.SSS}",
+                 "level":"%p",
+                 "emoji":"%replace(%level){'DEBUG','🧠 DEBUG'}{'INFO','ℹ️ INFO'}{'WARN','⚠️ WARN'}{'ERROR','❌ ERROR'}{'CRITICAL','🔥 CRITICAL'}",
+                 "thread":"%t",
+                 "logger":"%logger{36}",
+                 "message":"%msg",
+                 "exception":"%ex"}
+            </pattern>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/salary-app-%d{yyyy-MM-dd}.json</fileNamePattern>
+            <maxHistory>10</maxHistory>
+        </rollingPolicy>
+    </appender>
+
+    <root level="DEBUG">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </root>
+
+</configuration>
+

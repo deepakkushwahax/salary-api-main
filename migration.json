@@ -1,0 +1,3 @@
+{
+  "database": "cassandra://scylla.aptgetswag.shop/employee_db?username=scylladb&password=password"
+}
